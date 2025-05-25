@@ -6,7 +6,9 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The first module studies multi-armed bandits:
+The repository currently covers multi-armed bandits and finite-MDP planning.
+
+The bandit module studies:
 
 - sample-average and constant-step-size action-value estimates
 - epsilon-greedy action selection
@@ -15,7 +17,17 @@ The first module studies multi-armed bandits:
 - gradient bandits
 - stationary and drifting reward distributions
 
-The main experiment compares methods on the 10-armed testbed and then repeats the comparison under gradual nonstationarity.
+The bandit experiment compares methods on the 10-armed testbed and repeats the comparison under gradual nonstationarity.
+
+The finite-MDP module adds a small 4x4 Gridworld together with:
+
+- an explicit transition model `p(s', r | s, a)`
+- iterative policy evaluation
+- greedy policy improvement
+- policy iteration
+- value iteration
+
+These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
 ## Why bandits first?
 
@@ -49,29 +61,39 @@ For a faster local check:
 uv run python experiments/bandits/compare_methods.py --runs 50 --steps 200 --seed 0
 ```
 
+Run the Gridworld planning comparison:
+
+```bash
+uv run python experiments/gridworld/compare_planning.py --output figures/value-iteration.png
+```
+
 ## Structure
 
 ```text
 rl-foundations/
-├── src/rl_foundations/bandits/
-│   ├── agents.py
-│   ├── environment.py
-│   └── experiment.py
-├── experiments/bandits/
-│   └── compare_methods.py
+├── src/rl_foundations/
+│   ├── bandits/
+│   └── mdp/
+│       ├── core.py
+│       ├── gridworld.py
+│       ├── policies.py
+│       └── dynamic_programming.py
+├── experiments/
+│   ├── bandits/
+│   └── gridworld/
 ├── tests/
-│   ├── test_agents.py
-│   ├── test_environment.py
-│   └── test_experiment.py
+│   └── mdp/
 └── notes/
-    └── 02-bandits.md
+    ├── 02-bandits.md
+    ├── 03-mdps.md
+    └── 04-dynamic-programming.md
 ```
 
 ## Roadmap
 
 - [x] Multi-armed bandits
-- [ ] Finite Markov decision processes
-- [ ] Dynamic programming
+- [x] Finite Markov decision processes
+- [x] Dynamic programming
 - [ ] Monte Carlo methods
 - [ ] Temporal-difference learning
 - [ ] n-step methods and eligibility traces
@@ -81,5 +103,5 @@ rl-foundations/
 
 ## References
 
-- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapter 2.
+- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-4.
 - University of Alberta Reinforcement Learning specialization, multi-armed bandits material.

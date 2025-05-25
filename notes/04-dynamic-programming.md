@@ -32,5 +32,27 @@ approximately
 The numbers are negative because each transition costs one reward unit. A state
 is valuable when termination can be reached in fewer expected steps.
 
-The next step is policy improvement: use the evaluated value function to score
-actions, make the policy greedy, and repeat.
+## Improvement
+
+Once `V_pi` is known, each action can be scored with a one-step lookahead:
+
+```text
+q_pi(s, a) = sum_{s',r} p(s',r|s,a)
+             [r + gamma V_pi(s')]
+```
+
+A policy that is greedy with respect to these action values is at least as good
+as the original policy. Repeating evaluation and improvement yields policy
+iteration.
+
+Value iteration shortens this loop by replacing the policy-weighted backup with
+a maximum over actions:
+
+```text
+V_{k+1}(s) = max_a sum_{s',r} p(s',r|s,a)
+             [r + gamma V_k(s')]
+```
+
+The repository keeps these methods explicit rather than abstracting them behind
+a planner interface. The point here is to see exactly where the Bellman
+expectation and Bellman optimality equations differ.
