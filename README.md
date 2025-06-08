@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits and finite-MDP planning.
+The repository currently covers multi-armed bandits, finite-MDP planning, and first-visit Monte Carlo prediction.
 
 The bandit module studies:
 
@@ -28,6 +28,8 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 - value iteration
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
+
+The Monte Carlo module then removes access to the model and estimates state values from complete sampled episodes.
 
 ## Why bandits first?
 
@@ -67,17 +69,25 @@ Run the Gridworld planning comparison:
 uv run python experiments/gridworld/compare_planning.py --output figures/value-iteration.png
 ```
 
+Run first-visit Monte Carlo prediction against the exact Gridworld values:
+
+```bash
+uv run python experiments/monte_carlo/predict_gridworld.py --output figures/mc-prediction.png
+```
+
 ## Structure
 
 ```text
 rl-foundations/
 ├── src/rl_foundations/
 │   ├── bandits/
-│   └── mdp/
-│       ├── core.py
-│       ├── gridworld.py
-│       ├── policies.py
-│       └── dynamic_programming.py
+│   ├── mdp/
+│   │   ├── core.py
+│   │   ├── gridworld.py
+│   │   ├── policies.py
+│   │   └── dynamic_programming.py
+│   └── monte_carlo/
+│       └── prediction.py
 ├── experiments/
 │   ├── bandits/
 │   └── gridworld/
@@ -86,7 +96,8 @@ rl-foundations/
 └── notes/
     ├── 02-bandits.md
     ├── 03-mdps.md
-    └── 04-dynamic-programming.md
+    ├── 04-dynamic-programming.md
+    └── 05-monte-carlo.md
 ```
 
 ## Roadmap
@@ -94,7 +105,7 @@ rl-foundations/
 - [x] Multi-armed bandits
 - [x] Finite Markov decision processes
 - [x] Dynamic programming
-- [ ] Monte Carlo methods
+- [ ] Monte Carlo control and off-policy methods
 - [ ] Temporal-difference learning
 - [ ] n-step methods and eligibility traces
 - [ ] Planning and Dyna
@@ -103,5 +114,5 @@ rl-foundations/
 
 ## References
 
-- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-4.
+- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-5.
 - University of Alberta Reinforcement Learning specialization, multi-armed bandits material.
