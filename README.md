@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, and first-visit Monte Carlo prediction.
+The repository currently covers multi-armed bandits, finite-MDP planning, and first-visit Monte Carlo prediction and epsilon-soft control.
 
 The bandit module studies:
 
@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model and estimates state values from complete sampled episodes.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values.
 
 ## Why bandits first?
 
@@ -75,6 +75,12 @@ Run first-visit Monte Carlo prediction against the exact Gridworld values:
 uv run python experiments/monte_carlo/predict_gridworld.py --output figures/mc-prediction.png
 ```
 
+Run first-visit Monte Carlo control:
+
+```bash
+uv run python experiments/monte_carlo/control_gridworld.py --episodes 30000 --epsilon 0.1
+```
+
 ## Structure
 
 ```text
@@ -87,12 +93,15 @@ rl-foundations/
 │   │   ├── policies.py
 │   │   └── dynamic_programming.py
 │   └── monte_carlo/
-│       └── prediction.py
+│       ├── prediction.py
+│       └── control.py
 ├── experiments/
 │   ├── bandits/
-│   └── gridworld/
+│   ├── gridworld/
+│   └── monte_carlo/
 ├── tests/
-│   └── mdp/
+│   ├── mdp/
+│   └── monte_carlo/
 └── notes/
     ├── 02-bandits.md
     ├── 03-mdps.md
@@ -105,7 +114,8 @@ rl-foundations/
 - [x] Multi-armed bandits
 - [x] Finite Markov decision processes
 - [x] Dynamic programming
-- [ ] Monte Carlo control and off-policy methods
+- [x] Monte Carlo prediction and on-policy control
+- [ ] Off-policy Monte Carlo methods
 - [ ] Temporal-difference learning
 - [ ] n-step methods and eligibility traces
 - [ ] Planning and Dyna

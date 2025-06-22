@@ -31,3 +31,25 @@ The Gridworld experiment follows the uniform random policy and compares first-vi
 - How does return variance change with episode length?
 - What happens when episodes are very long or the task never terminates?
 - How can action values be learned well enough to improve the policy without a model?
+
+## Control with action values
+
+Prediction assumes the policy is fixed. Control instead estimates `q(s, a)` and uses those action values to improve the policy.
+
+A purely greedy policy can stop exploring too early, so the implementation keeps the behavior policy epsilon-soft. Most probability goes to actions with the largest current value estimate, while every action retains non-zero probability.
+
+The loop is:
+
+```text
+sample episode
+-> compute first-visit state-action returns
+-> update Q(s, a) with a sample average
+-> make visited states epsilon-greedy with respect to Q
+-> repeat
+```
+
+This is the first point in the repository where the agent changes its own behavior using experience rather than evaluating a policy chosen in advance.
+
+### Exploration is part of the algorithm
+
+The epsilon-soft policy is not just an implementation detail. Without continued exploration, action values for untried actions cannot improve, and an early noisy estimate can permanently remove a useful action from consideration.
