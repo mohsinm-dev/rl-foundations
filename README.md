@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, and first-visit Monte Carlo prediction and epsilon-soft control.
+The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, and TD(0) prediction.
 
 The bandit module studies:
 
@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. TD(0) then replaces complete returns with one-step bootstrapped targets on the classic random-walk task.
 
 ## Why bandits first?
 
@@ -81,6 +81,12 @@ Run first-visit Monte Carlo control:
 uv run python experiments/monte_carlo/control_gridworld.py --episodes 30000 --epsilon 0.1
 ```
 
+Run TD(0) prediction on the five-state random walk:
+
+```bash
+uv run python experiments/temporal_difference/predict_random_walk.py --episodes 100 --alpha 0.1
+```
+
 ## Structure
 
 ```text
@@ -92,21 +98,27 @@ rl-foundations/
 │   │   ├── gridworld.py
 │   │   ├── policies.py
 │   │   └── dynamic_programming.py
-│   └── monte_carlo/
-│       ├── prediction.py
-│       └── control.py
+│   ├── monte_carlo/
+│   │   ├── prediction.py
+│   │   └── control.py
+│   └── temporal_difference/
+│       ├── random_walk.py
+│       └── prediction.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
-│   └── monte_carlo/
+│   ├── monte_carlo/
+│   └── temporal_difference/
 ├── tests/
 │   ├── mdp/
-│   └── monte_carlo/
+│   ├── monte_carlo/
+│   └── temporal_difference/
 └── notes/
     ├── 02-bandits.md
     ├── 03-mdps.md
     ├── 04-dynamic-programming.md
-    └── 05-monte-carlo.md
+    ├── 05-monte-carlo.md
+    └── 06-temporal-difference.md
 ```
 
 ## Roadmap
@@ -116,7 +128,8 @@ rl-foundations/
 - [x] Dynamic programming
 - [x] Monte Carlo prediction and on-policy control
 - [ ] Off-policy Monte Carlo methods
-- [ ] Temporal-difference learning
+- [x] TD(0) prediction
+- [ ] SARSA and Q-learning
 - [ ] n-step methods and eligibility traces
 - [ ] Planning and Dyna
 - [ ] Linear function approximation
@@ -124,5 +137,5 @@ rl-foundations/
 
 ## References
 
-- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-5.
+- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-6.
 - University of Alberta Reinforcement Learning specialization, multi-armed bandits material.
