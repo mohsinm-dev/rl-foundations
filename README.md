@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, and TD(0) prediction.
+The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, and one-step temporal-difference prediction and control.
 
 The bandit module studies:
 
@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. TD(0) then replaces complete returns with one-step bootstrapped targets on the classic random-walk task.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with one-step bootstrapped targets, first for prediction on the random walk and then for SARSA and Q-learning control on Cliff Walking.
 
 ## Why bandits first?
 
@@ -87,6 +87,12 @@ Run TD(0) prediction on the five-state random walk:
 uv run python experiments/temporal_difference/predict_random_walk.py --episodes 100 --alpha 0.1
 ```
 
+Compare SARSA and Q-learning on Cliff Walking:
+
+```bash
+uv run python experiments/temporal_difference/compare_control.py --runs 10 --episodes 500
+```
+
 ## Structure
 
 ```text
@@ -103,7 +109,9 @@ rl-foundations/
 │   │   └── control.py
 │   └── temporal_difference/
 │       ├── random_walk.py
-│       └── prediction.py
+│       ├── cliff_walking.py
+│       ├── prediction.py
+│       └── control.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
@@ -128,8 +136,7 @@ rl-foundations/
 - [x] Dynamic programming
 - [x] Monte Carlo prediction and on-policy control
 - [ ] Off-policy Monte Carlo methods
-- [x] TD(0) prediction
-- [ ] SARSA and Q-learning
+- [x] Temporal-difference learning: TD(0), SARSA, and Q-learning
 - [ ] n-step methods and eligibility traces
 - [ ] Planning and Dyna
 - [ ] Linear function approximation

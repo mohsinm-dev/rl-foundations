@@ -41,3 +41,36 @@ Questions to keep in mind:
 - How does the step size affect bias, variance, and adaptation speed?
 - Why can TD learn before the final outcome of an episode is known?
 - What changes when value estimates are used to choose actions as well as predict returns?
+
+## Control: SARSA and Q-learning
+
+TD control learns action values while behavior changes. The two one-step methods here differ only in the value used for the next state.
+
+SARSA uses the action actually selected by the behavior policy:
+
+```text
+Q(S_t, A_t) <- Q(S_t, A_t)
+                 + α [R_{t+1} + γ Q(S_{t+1}, A_{t+1}) - Q(S_t, A_t)]
+```
+
+Q-learning instead uses the greedy next-action value:
+
+```text
+Q(S_t, A_t) <- Q(S_t, A_t)
+                 + α [R_{t+1} + γ max_a Q(S_{t+1}, a) - Q(S_t, A_t)]
+```
+
+This makes SARSA on-policy and Q-learning off-policy. SARSA's target reflects the exploratory policy it is following. Q-learning learns toward a greedy target while behavior can remain epsilon-greedy.
+
+## Cliff Walking
+
+The 4x12 cliff task makes that distinction visible. The shortest route runs directly beside the cliff. Q-learning can learn that greedy route even while exploratory behavior occasionally falls off it. SARSA accounts for those exploratory actions in its updates and tends to learn a safer route during training.
+
+The point of the experiment is not that one algorithm is universally better. It is that the target policy changes what is being learned.
+
+Questions to keep in mind:
+
+- What exactly makes SARSA on-policy?
+- Why can Q-learning learn a policy different from the behavior producing its data?
+- How does epsilon change the route preferred by SARSA?
+- Why does the difference matter more when exploratory mistakes are costly?
