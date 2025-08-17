@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, and n-step TD prediction.
+The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, and n-step TD prediction and SARSA control.
 
 The bandit module studies:
 
@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step prediction targets.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control.
 
 ## Why bandits first?
 
@@ -99,6 +99,12 @@ Compare n-step TD prediction horizons:
 uv run python experiments/temporal_difference/compare_n_step_prediction.py --runs 100 --episodes 10
 ```
 
+Compare n-step SARSA horizons on Cliff Walking:
+
+```bash
+uv run python experiments/temporal_difference/compare_n_step_control.py --runs 20 --episodes 500
+```
+
 ## Structure
 
 ```text
@@ -117,8 +123,9 @@ rl-foundations/
 │       ├── random_walk.py
 │       ├── cliff_walking.py
 │       ├── prediction.py
+│       ├── control.py
 │       ├── n_step_prediction.py
-│       └── control.py
+│       └── n_step_control.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
@@ -145,7 +152,8 @@ rl-foundations/
 - [x] Monte Carlo prediction and on-policy control
 - [ ] Off-policy Monte Carlo methods
 - [x] Temporal-difference learning: TD(0), SARSA, and Q-learning
-- [ ] n-step methods and eligibility traces
+- [x] n-step TD and SARSA
+- [ ] Eligibility traces
 - [ ] Planning and Dyna
 - [ ] Linear function approximation
 - [ ] Policy-gradient methods
