@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, and n-step TD prediction and SARSA control.
+The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, n-step TD prediction and SARSA control, and TD(lambda) prediction with eligibility traces.
 
 The bandit module studies:
 
@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states.
 
 ## Why bandits first?
 
@@ -105,6 +105,12 @@ Compare n-step SARSA horizons on Cliff Walking:
 uv run python experiments/temporal_difference/compare_n_step_control.py --runs 20 --episodes 500
 ```
 
+Compare TD(lambda) trace-decay settings on the 19-state random walk:
+
+```bash
+uv run python experiments/temporal_difference/compare_lambda_prediction.py --runs 100 --episodes 20
+```
+
 ## Structure
 
 ```text
@@ -125,7 +131,8 @@ rl-foundations/
 │       ├── prediction.py
 │       ├── control.py
 │       ├── n_step_prediction.py
-│       └── n_step_control.py
+│       ├── n_step_control.py
+│       └── trace_prediction.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
@@ -141,7 +148,8 @@ rl-foundations/
     ├── 04-dynamic-programming.md
     ├── 05-monte-carlo.md
     ├── 06-temporal-difference.md
-    └── 07-n-step.md
+    ├── 07-n-step.md
+    └── 08-eligibility-traces.md
 ```
 
 ## Roadmap
@@ -153,12 +161,12 @@ rl-foundations/
 - [ ] Off-policy Monte Carlo methods
 - [x] Temporal-difference learning: TD(0), SARSA, and Q-learning
 - [x] n-step TD and SARSA
-- [ ] Eligibility traces
+- [ ] Eligibility traces: TD(lambda) prediction complete
 - [ ] Planning and Dyna
 - [ ] Linear function approximation
 - [ ] Policy-gradient methods
 
 ## References
 
-- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-7.
+- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-12.
 - University of Alberta Reinforcement Learning specialization, multi-armed bandits material.
