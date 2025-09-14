@@ -6,7 +6,7 @@ This repository is for understanding algorithms rather than providing a general-
 
 ## Current scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, n-step TD prediction and SARSA control, and TD(lambda) prediction with eligibility traces.
+The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, n-step TD prediction and SARSA control, and TD(lambda) prediction and SARSA(lambda) control with eligibility traces.
 
 The bandit module studies:
 
@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states and state-action pairs.
 
 ## Why bandits first?
 
@@ -111,6 +111,12 @@ Compare TD(lambda) trace-decay settings on the 19-state random walk:
 uv run python experiments/temporal_difference/compare_lambda_prediction.py --runs 100 --episodes 20
 ```
 
+Compare SARSA(lambda) trace-decay settings on Cliff Walking:
+
+```bash
+uv run python experiments/temporal_difference/compare_lambda_control.py --runs 20 --episodes 500
+```
+
 ## Structure
 
 ```text
@@ -132,7 +138,8 @@ rl-foundations/
 │       ├── control.py
 │       ├── n_step_prediction.py
 │       ├── n_step_control.py
-│       └── trace_prediction.py
+│       ├── trace_prediction.py
+│       └── trace_control.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
@@ -161,7 +168,7 @@ rl-foundations/
 - [ ] Off-policy Monte Carlo methods
 - [x] Temporal-difference learning: TD(0), SARSA, and Q-learning
 - [x] n-step TD and SARSA
-- [ ] Eligibility traces: TD(lambda) prediction complete
+- [x] Eligibility traces: TD(lambda) and SARSA(lambda)
 - [ ] Planning and Dyna
 - [ ] Linear function approximation
 - [ ] Policy-gradient methods

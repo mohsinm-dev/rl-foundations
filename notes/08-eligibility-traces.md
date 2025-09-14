@@ -36,3 +36,31 @@ Questions to keep in mind:
 - What information is stored by an eligibility trace?
 - Why are traces reset at the start of an episodic task?
 - How does the backward view relate to the n-step returns from the previous chapter?
+
+## Control with SARSA(lambda)
+
+The same backward-view idea extends from state values to action values. SARSA(lambda) keeps an eligibility table over state-action pairs:
+
+```text
+e_t(S_t, A_t) <- e_t(S_t, A_t) + 1
+```
+
+and applies the on-policy SARSA error to every eligible pair:
+
+```text
+delta_t = R_(t+1) + gamma Q(S_(t+1), A_(t+1)) - Q(S_t, A_t)
+Q(s, a) <- Q(s, a) + alpha * delta_t * e_t(s, a)
+```
+
+The traces then decay by `gamma * lambda`.
+
+At `lambda = 0`, this is exactly one-step SARSA. Larger values let a reward or TD error affect state-action pairs visited earlier in the same trajectory without waiting for a fixed n-step horizon.
+
+The Cliff Walking experiment compares several lambda values under the same epsilon-greedy behavior policy. As with n-step SARSA, longer credit assignment is not automatically better: the step size, exploration rate, and trace length interact.
+
+Questions to keep in mind:
+
+- Why does SARSA(lambda) remain on-policy?
+- What changes if a state-action pair is visited repeatedly before its trace decays?
+- How would replacing traces differ from accumulating traces?
+- Why can large lambda require a smaller step size?
