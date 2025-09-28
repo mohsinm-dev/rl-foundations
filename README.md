@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, and improves an epsilon-soft policy from learned action values. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states and state-action pairs.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, improves an epsilon-soft policy from learned action values, and evaluates target policies from off-policy experience with importance sampling. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states and state-action pairs.
 
 ## Why bandits first?
 
@@ -79,6 +79,12 @@ Run first-visit Monte Carlo control:
 
 ```bash
 uv run python experiments/monte_carlo/control_gridworld.py --episodes 30000 --epsilon 0.1
+```
+
+Compare ordinary and weighted importance sampling:
+
+```bash
+uv run python experiments/monte_carlo/compare_importance_sampling.py --episodes 20000
 ```
 
 Run TD(0) prediction on the five-state random walk:
@@ -165,7 +171,7 @@ rl-foundations/
 - [x] Finite Markov decision processes
 - [x] Dynamic programming
 - [x] Monte Carlo prediction and on-policy control
-- [ ] Off-policy Monte Carlo methods
+- [x] Off-policy Monte Carlo methods
 - [x] Temporal-difference learning: TD(0), SARSA, and Q-learning
 - [x] n-step TD and SARSA
 - [x] Eligibility traces: TD(lambda) and SARSA(lambda)

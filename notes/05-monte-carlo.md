@@ -53,3 +53,22 @@ This is the first point in the repository where the agent changes its own behavi
 ### Exploration is part of the algorithm
 
 The epsilon-soft policy is not just an implementation detail. Without continued exploration, action values for untried actions cannot improve, and an early noisy estimate can permanently remove a useful action from consideration.
+
+## Off-policy prediction
+
+On-policy Monte Carlo evaluates the same policy that generates experience. Off-policy learning separates those roles:
+
+- the **behavior policy** generates episodes;
+- the **target policy** is the policy being evaluated.
+
+For a trajectory suffix beginning at time `t`, importance sampling corrects for that mismatch with
+
+```text
+W_t = product_{k=t}^{T-1} pi(A_k | S_k) / b(A_k | S_k)
+```
+
+The behavior policy must assign non-zero probability to every action that the target policy can take. Without that coverage condition, a target trajectory may be impossible to observe under the behavior policy.
+
+Ordinary importance sampling averages `W_t G_t`. It is unbiased but can have high variance because a product of probability ratios can become very large. Weighted importance sampling normalizes by the observed weights. It is biased for finite samples but is often substantially more stable.
+
+The Gridworld experiment keeps the target policy deterministic and samples from an epsilon-soft version of it. This makes the source of each importance ratio explicit while keeping episode lengths short enough to inspect.
