@@ -137,7 +137,7 @@ rl-foundations/
 │   ├── monte_carlo/
 │   │   ├── prediction.py
 │   │   └── control.py
-│   └── temporal_difference/
+│   ├── temporal_difference/
 │       ├── random_walk.py
 │       ├── cliff_walking.py
 │       ├── prediction.py
@@ -145,16 +145,19 @@ rl-foundations/
 │       ├── n_step_prediction.py
 │       ├── n_step_control.py
 │       ├── trace_prediction.py
-│       └── trace_control.py
+│   │   └── trace_control.py
+│   └── planning/
+│       ├── maze.py
+│       └── dyna.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
 │   ├── monte_carlo/
-│   └── temporal_difference/
+│   ├── temporal_difference/
 ├── tests/
 │   ├── mdp/
 │   ├── monte_carlo/
-│   └── temporal_difference/
+│   ├── temporal_difference/
 └── notes/
     ├── 02-bandits.md
     ├── 03-mdps.md
