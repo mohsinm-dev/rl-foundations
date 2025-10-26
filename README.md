@@ -148,7 +148,9 @@ rl-foundations/
 │   │   └── trace_control.py
 │   └── planning/
 │       ├── maze.py
-│       └── dyna.py
+│       ├── changing_maze.py
+│       ├── dyna.py
+│       └── dyna_plus.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
@@ -178,7 +180,7 @@ rl-foundations/
 - [x] Temporal-difference learning: TD(0), SARSA, and Q-learning
 - [x] n-step TD and SARSA
 - [x] Eligibility traces: TD(lambda) and SARSA(lambda)
-- [ ] Planning and Dyna
+- [x] Planning and Dyna
 - [ ] Linear function approximation
 - [ ] Policy-gradient methods
 

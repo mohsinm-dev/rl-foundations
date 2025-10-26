@@ -23,3 +23,19 @@ Questions to keep in mind:
 - When is simulated experience as useful as real experience?
 - What happens when the learned model becomes stale because the world changes?
 - How should planning decide which model transitions deserve updates first?
+
+## Dyna-Q+ in a changing world
+
+Ordinary Dyna-Q can fail when its model is correct about the past but stale about the present. If an action has not been tried for a long time, the model contains no evidence that its outcome may have changed.
+
+Dyna-Q+ addresses this with an exploration bonus during planning:
+
+```text
+bonus = kappa * sqrt(time since action was last tried)
+```
+
+The bonus does not change rewards from the real environment. It changes simulated planning targets so actions that have gone untested for a long time become worth reconsidering.
+
+The changing-maze experiment begins with a barrier that forces a long route. Later the barrier moves and opens a direct shortcut. Ordinary Dyna-Q tends to keep exploiting the route represented in its model. Dyna-Q+ revisits stale actions and discovers the new path sooner.
+
+This is an early example of a recurring continual-learning problem: useful knowledge must persist, but old knowledge must not prevent the agent from detecting that the world changed.
