@@ -29,7 +29,7 @@ The finite-MDP module adds a small 4x4 Gridworld together with:
 
 These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
 
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, improves an epsilon-soft policy from learned action values, and evaluates target policies from off-policy experience with importance sampling. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states and state-action pairs.
+The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, improves an epsilon-soft policy from learned action values, and evaluates target policies from off-policy experience with importance sampling. Later modules add model-based planning and linear value-function approximation. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states and state-action pairs.
 
 ## Why bandits first?
 
@@ -146,11 +146,13 @@ rl-foundations/
 │       ├── n_step_control.py
 │       ├── trace_prediction.py
 │   │   └── trace_control.py
-│   └── planning/
-│       ├── maze.py
-│       ├── changing_maze.py
-│       ├── dyna.py
-│       └── dyna_plus.py
+│   ├── planning/
+│   │   ├── maze.py
+│   │   ├── changing_maze.py
+│   │   ├── dyna.py
+│   │   └── dyna_plus.py
+│   └── approximation/
+│       └── linear_prediction.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
