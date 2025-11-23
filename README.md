@@ -152,7 +152,10 @@ rl-foundations/
 │   │   ├── dyna.py
 │   │   └── dyna_plus.py
 │   └── approximation/
-│       └── linear_prediction.py
+│       ├── linear_prediction.py
+│       ├── mountain_car.py
+│       ├── tile_coding.py
+│       └── semi_gradient_control.py
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
@@ -183,7 +186,7 @@ rl-foundations/
 - [x] n-step TD and SARSA
 - [x] Eligibility traces: TD(lambda) and SARSA(lambda)
 - [x] Planning and Dyna
-- [ ] Linear function approximation
+- [x] Linear function approximation
 - [ ] Policy-gradient methods
 
 ## References

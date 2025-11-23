@@ -32,3 +32,22 @@ Questions to keep in mind:
 - What information should a useful representation preserve for prediction and control?
 - When does generalization help sample efficiency, and when does interference hurt learning?
 - What changes when the features themselves are learned rather than fixed?
+
+## Control with tile coding
+
+Prediction on a small random walk can still use a finite feature matrix. Mountain Car makes the motivation for approximation harder to avoid: position and velocity are continuous, so a table would require arbitrary discretization.
+
+Tile coding overlays several offset grids across the continuous state space. Each tiling activates one feature, so nearby states share some but not all active features. The action is included in the feature index, producing a linear action-value estimate
+
+```text
+Q_hat(s, a, w) = sum of weights for active tiles of (s, a)
+```
+
+Semi-gradient SARSA uses the same on-policy TD target as tabular SARSA, but updates all active weights:
+
+```text
+delta = R + gamma Q_hat(S', A', w) - Q_hat(S, A, w)
+w_i <- w_i + (alpha / number_of_tilings) * delta
+```
+
+The Mountain Car experiment is the first task in this repository where generalization across continuous states is necessary for practical learning. The representation is still fixed by hand; later research questions can ask how an agent should learn useful representations online.
