@@ -4,36 +4,22 @@ Small, explicit implementations of reinforcement-learning algorithms and experim
 
 This repository is for understanding algorithms rather than providing a general-purpose RL library. The emphasis is on readable implementations, controlled experiments, and reproducing the qualitative behavior described in the literature.
 
-## Current scope
+## Scope
 
-The repository currently covers multi-armed bandits, finite-MDP planning, Monte Carlo prediction and control, one-step temporal-difference methods, n-step TD prediction and SARSA control, and TD(lambda) prediction and SARSA(lambda) control with eligibility traces.
+The repository follows the classical reinforcement-learning path from bandits to direct policy optimization:
 
-The bandit module studies:
+- multi-armed bandits and nonstationarity
+- finite Markov decision processes and dynamic programming
+- Monte Carlo prediction, control, and off-policy importance sampling
+- TD(0), SARSA, and Q-learning
+- n-step TD and n-step SARSA
+- TD(lambda) and SARSA(lambda) with eligibility traces
+- Dyna-Q and Dyna-Q+ model-based planning
+- linear state aggregation and semi-gradient TD
+- tile-coded semi-gradient SARSA on Mountain Car
+- REINFORCE with and without a learned state-value baseline
 
-- sample-average and constant-step-size action-value estimates
-- epsilon-greedy action selection
-- optimistic initialization
-- upper-confidence-bound (UCB) action selection
-- gradient bandits
-- stationary and drifting reward distributions
-
-The bandit experiment compares methods on the 10-armed testbed and repeats the comparison under gradual nonstationarity.
-
-The finite-MDP module adds a small 4x4 Gridworld together with:
-
-- an explicit transition model `p(s', r | s, a)`
-- iterative policy evaluation
-- greedy policy improvement
-- policy iteration
-- value iteration
-
-These implementations keep the Bellman expectation and optimality backups visible instead of hiding them behind an environment or planning framework.
-
-The Monte Carlo module then removes access to the model, estimates values from complete sampled episodes, improves an epsilon-soft policy from learned action values, and evaluates target policies from off-policy experience with importance sampling. Later modules add model-based planning and linear value-function approximation. The temporal-difference module replaces complete returns with bootstrapped targets, first with TD(0), SARSA, and Q-learning, then with longer n-step targets for prediction and on-policy control. Eligibility traces add a backward-view mechanism that propagates each TD error through recently visited states and state-action pairs.
-
-## Why bandits first?
-
-Bandits isolate one of the core reinforcement-learning problems: learning from reward while deciding how much to explore. The nonstationary testbed also introduces a theme that matters throughout this repository: an agent may need to keep adapting because the world does not stay fixed.
+The implementations deliberately expose the update equations and data flow rather than hiding them behind a general RL framework.
 
 ## Setup
 
@@ -47,80 +33,57 @@ Run the tests:
 uv run pytest
 ```
 
-Run the bandit experiment:
+## Experiments
+
+Bandits:
 
 ```bash
-uv run python experiments/bandits/compare_methods.py \
-    --runs 500 \
-    --steps 1000 \
-    --seed 0 \
-    --output figures/bandits.png
+uv run python experiments/bandits/compare_methods.py --runs 500 --steps 1000 --seed 0
 ```
 
-For a faster local check:
-
-```bash
-uv run python experiments/bandits/compare_methods.py --runs 50 --steps 200 --seed 0
-```
-
-Run the Gridworld planning comparison:
+Dynamic programming:
 
 ```bash
 uv run python experiments/gridworld/compare_planning.py --output figures/value-iteration.png
 ```
 
-Run first-visit Monte Carlo prediction against the exact Gridworld values:
+Monte Carlo prediction and control:
 
 ```bash
 uv run python experiments/monte_carlo/predict_gridworld.py --output figures/mc-prediction.png
-```
-
-Run first-visit Monte Carlo control:
-
-```bash
 uv run python experiments/monte_carlo/control_gridworld.py --episodes 30000 --epsilon 0.1
-```
-
-Compare ordinary and weighted importance sampling:
-
-```bash
 uv run python experiments/monte_carlo/compare_importance_sampling.py --episodes 20000
 ```
 
-Run TD(0) prediction on the five-state random walk:
+Temporal-difference learning:
 
 ```bash
 uv run python experiments/temporal_difference/predict_random_walk.py --episodes 100 --alpha 0.1
-```
-
-Compare SARSA and Q-learning on Cliff Walking:
-
-```bash
 uv run python experiments/temporal_difference/compare_control.py --runs 10 --episodes 500
-```
-
-Compare n-step TD prediction horizons:
-
-```bash
 uv run python experiments/temporal_difference/compare_n_step_prediction.py --runs 100 --episodes 10
-```
-
-Compare n-step SARSA horizons on Cliff Walking:
-
-```bash
 uv run python experiments/temporal_difference/compare_n_step_control.py --runs 20 --episodes 500
-```
-
-Compare TD(lambda) trace-decay settings on the 19-state random walk:
-
-```bash
 uv run python experiments/temporal_difference/compare_lambda_prediction.py --runs 100 --episodes 20
+uv run python experiments/temporal_difference/compare_lambda_control.py --runs 20 --episodes 500
 ```
 
-Compare SARSA(lambda) trace-decay settings on Cliff Walking:
+Model-based planning:
 
 ```bash
-uv run python experiments/temporal_difference/compare_lambda_control.py --runs 20 --episodes 500
+uv run python experiments/planning/compare_dyna_q.py --runs 20 --episodes 50
+uv run python experiments/planning/compare_dyna_plus.py --runs 20 --steps 6000
+```
+
+Function approximation:
+
+```bash
+uv run python experiments/approximation/compare_state_aggregation.py --states 19 --episodes 2000 --alpha 0.03
+uv run python experiments/approximation/learn_mountain_car.py --episodes 200 --alpha 0.3
+```
+
+Policy gradients:
+
+```bash
+uv run python experiments/policy_gradient/compare_reinforce.py --runs 20 --episodes 1500
 ```
 
 ## Structure
@@ -130,41 +93,26 @@ rl-foundations/
 ├── src/rl_foundations/
 │   ├── bandits/
 │   ├── mdp/
-│   │   ├── core.py
-│   │   ├── gridworld.py
-│   │   ├── policies.py
-│   │   └── dynamic_programming.py
 │   ├── monte_carlo/
-│   │   ├── prediction.py
-│   │   └── control.py
 │   ├── temporal_difference/
-│       ├── random_walk.py
-│       ├── cliff_walking.py
-│       ├── prediction.py
-│       ├── control.py
-│       ├── n_step_prediction.py
-│       ├── n_step_control.py
-│       ├── trace_prediction.py
-│   │   └── trace_control.py
 │   ├── planning/
-│   │   ├── maze.py
-│   │   ├── changing_maze.py
-│   │   ├── dyna.py
-│   │   └── dyna_plus.py
-│   └── approximation/
-│       ├── linear_prediction.py
-│       ├── mountain_car.py
-│       ├── tile_coding.py
-│       └── semi_gradient_control.py
+│   ├── approximation/
+│   └── policy_gradient/
 ├── experiments/
 │   ├── bandits/
 │   ├── gridworld/
 │   ├── monte_carlo/
 │   ├── temporal_difference/
+│   ├── planning/
+│   ├── approximation/
+│   └── policy_gradient/
 ├── tests/
 │   ├── mdp/
 │   ├── monte_carlo/
 │   ├── temporal_difference/
+│   ├── planning/
+│   ├── approximation/
+│   └── policy_gradient/
 └── notes/
     ├── 02-bandits.md
     ├── 03-mdps.md
@@ -172,7 +120,10 @@ rl-foundations/
     ├── 05-monte-carlo.md
     ├── 06-temporal-difference.md
     ├── 07-n-step.md
-    └── 08-eligibility-traces.md
+    ├── 08-eligibility-traces.md
+    ├── 09-planning.md
+    ├── 10-function-approximation.md
+    └── 11-policy-gradient.md
 ```
 
 ## Roadmap
@@ -187,9 +138,9 @@ rl-foundations/
 - [x] Eligibility traces: TD(lambda) and SARSA(lambda)
 - [x] Planning and Dyna
 - [x] Linear function approximation
-- [ ] Policy-gradient methods
+- [x] Policy-gradient methods
 
 ## References
 
-- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-12.
-- University of Alberta Reinforcement Learning specialization, multi-armed bandits material.
+- Richard S. Sutton and Andrew G. Barto. *Reinforcement Learning: An Introduction*, 2nd edition, Chapters 2-13.
+- University of Alberta Reinforcement Learning specialization.
